@@ -1,0 +1,85 @@
+{
+  "serverName": "ATM10 • Season 3",
+  "holograms": [
+    {
+      "id": "spawn_welcome",
+      "dimension": "minecraft:overworld",
+      "x": 0.5,
+      "y": 71.15,
+      "z": 6.5,
+      "yaw": 180.0,
+      "billboard": "fixed",
+      "scale": 0.9,
+      "background": -1073741824,
+      "lineWidth": 200,
+      "seeThrough": false,
+      "lines": [
+        "<gradient:#5EEAD4:#A78BFA>Welcome to {server_name}</gradient>",
+        "<#5EEAD4>/rules <#C5CDD8>first, then <#5EEAD4>/rtp <#C5CDD8>to explore",
+        "<#FCD34D>/today <#6B7585>• <#FCD34D>/event <#6B7585>• <#FCD34D>/bal <#6B7585>• <#FCD34D>/level",
+        "<#C5CDD8>Lag at your base? <#FDA4AF>/lagwatch scan"
+      ]
+    },
+    {
+      "id": "podium_coins",
+      "dimension": "minecraft:overworld",
+      "x": 5.5,
+      "y": 69.25,
+      "z": 31.5,
+      "yaw": 160.0,
+      "billboard": "fixed",
+      "scale": 1.0,
+      "background": -1073741824,
+      "lineWidth": 180,
+      "seeThrough": false,
+      "lines": [
+        "<gradient:#FDE68A:#F59E0B>Top Coins</gradient>",
+        "<#FFD54A>1. <#FFFFFF>{top_coins_1}",
+        "<#CBD5E1>2. <#E5E9F0>{top_coins_2}",
+        "<#E09A5B>3. <#E5E9F0>{top_coins_3}",
+        "<#8D97A6>4. <#C5CDD8>{top_coins_4}",
+        "<#8D97A6>5. <#C5CDD8>{top_coins_5}"
+      ]
+    },
+    {
+      "id": "podium_status",
+      "dimension": "minecraft:overworld",
+      "x": 0.5,
+      "y": 69.25,
+      "z": 32.5,
+      "yaw": 180.0,
+      "billboard": "fixed",
+      "scale": 1.0,
+      "background": -1073741824,
+      "lineWidth": 180,
+      "seeThrough": false,
+      "lines": [
+        "<gradient:#5EEAD4:#A78BFA>{server_name}</gradient>",
+        "<#C5CDD8>Players <#FFFFFF>{online}/{max_players}",
+        "<#C5CDD8>TPS <#86EFAC>{tps}",
+        "<#FCD34D>{active_event}"
+      ]
+    },
+    {
+      "id": "podium_levels",
+      "dimension": "minecraft:overworld",
+      "x": -4.5,
+      "y": 69.25,
+      "z": 31.5,
+      "yaw": -160.0,
+      "billboard": "fixed",
+      "scale": 1.0,
+      "background": -1073741824,
+      "lineWidth": 180,
+      "seeThrough": false,
+      "lines": [
+        "<gradient:#86EFAC:#38BDF8>Top Levels</gradient>",
+        "<#FFD54A>1. <#FFFFFF>{top_level_1}",
+        "<#CBD5E1>2. <#E5E9F0>{top_level_2}",
+        "<#E09A5B>3. <#E5E9F0>{top_level_3}",
+        "<#8D97A6>4. <#C5CDD8>{top_level_4}",
+        "<#8D97A6>5. <#C5CDD8>{top_level_5}"
+      ]
+    }
+  ]
+}
