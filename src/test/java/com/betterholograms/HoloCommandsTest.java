@@ -40,7 +40,7 @@ class HoloCommandsTest {
     }
 
     private static Holo holo(String id) {
-        return new Holo(id, "minecraft:overworld", 1.5, 64, -3.25, 0, "center", 1, 0, 200, false,
+        return new Holo(id, "minecraft:overworld", 1.5, 64, -3.25, 0, "center", 1, 0, 200, false, true,
                 List.of("first", "second"));
     }
 

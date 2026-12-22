@@ -17,6 +17,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Brightness;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.ChunkPos;
@@ -148,6 +149,10 @@ public final class Displays {
         tag.putInt("background", holo.background());
         tag.putInt("line_width", holo.lineWidth());
         tag.putBoolean("see_through", holo.seeThrough());
+        tag.putBoolean("shadow", holo.shadow());
+        tag.put("brightness", Brightness.CODEC
+                .encodeStart(NbtOps.INSTANCE, Brightness.FULL_BRIGHT)
+                .getOrThrow());
         tag.putString("alignment", "center");
         return tag;
     }

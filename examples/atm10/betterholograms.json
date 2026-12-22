@@ -1,5 +1,5 @@
 {
-  "serverName": "ATM10 • Season 3",
+  "serverName": "ATM10 • Season 5",
   "holograms": [
     {
       "id": "spawn_welcome",
@@ -10,14 +10,15 @@
       "yaw": 180.0,
       "billboard": "fixed",
       "scale": 0.9,
-      "background": -1073741824,
+      "background": 0,
       "lineWidth": 200,
       "seeThrough": false,
+      "shadow": true,
       "lines": [
-        "<gradient:#5EEAD4:#A78BFA>Welcome to {server_name}</gradient>",
-        "<#5EEAD4>/rules <#C5CDD8>first, then <#5EEAD4>/rtp <#C5CDD8>to explore",
-        "<#FCD34D>/today <#6B7585>• <#FCD34D>/event <#6B7585>• <#FCD34D>/bal <#6B7585>• <#FCD34D>/level",
-        "<#C5CDD8>Lag at your base? <#FDA4AF>/lagwatch scan"
+        "<gradient:#FFD166:#FF9F1C>Welcome to {server_name}</gradient>",
+        "<#5CE1E6>/rules <#FFFFFF>first, then <#5CE1E6>/rtp <#FFFFFF>to explore",
+        "<#5CE1E6>/today <#FFD166>• <#5CE1E6>/event <#FFD166>• <#5CE1E6>/bal <#FFD166>• <#5CE1E6>/level",
+        "<#FFFFFF>Lag at your base? <#5CE1E6>/lagwatch scan"
       ]
     },
     {
@@ -28,17 +29,18 @@
       "z": 31.5,
       "yaw": 160.0,
       "billboard": "fixed",
-      "scale": 1.0,
-      "background": -1073741824,
+      "scale": 1.1,
+      "background": 0,
       "lineWidth": 180,
       "seeThrough": false,
+      "shadow": true,
       "lines": [
-        "<gradient:#FDE68A:#F59E0B>Top Coins</gradient>",
-        "<#FFD54A>1. <#FFFFFF>{top_coins_1}",
-        "<#CBD5E1>2. <#E5E9F0>{top_coins_2}",
-        "<#E09A5B>3. <#E5E9F0>{top_coins_3}",
-        "<#8D97A6>4. <#C5CDD8>{top_coins_4}",
-        "<#8D97A6>5. <#C5CDD8>{top_coins_5}"
+        "<gradient:#FFD166:#FF9F1C>Top Coins</gradient>",
+        "<#FFD166>1. <#FFFFFF>{top_coins_1}",
+        "<#F1F5F9>2. <#FFFFFF>{top_coins_2}",
+        "<#FF9F5A>3. <#FFFFFF>{top_coins_3}",
+        "<#5CE1E6>4. <#FFFFFF>{top_coins_4}",
+        "<#5CE1E6>5. <#FFFFFF>{top_coins_5}"
       ]
     },
     {
@@ -49,15 +51,18 @@
       "z": 32.5,
       "yaw": 180.0,
       "billboard": "fixed",
-      "scale": 1.0,
-      "background": -1073741824,
+      "scale": 1.1,
+      "background": 0,
       "lineWidth": 180,
       "seeThrough": false,
+      "shadow": true,
       "lines": [
-        "<gradient:#5EEAD4:#A78BFA>{server_name}</gradient>",
-        "<#C5CDD8>Players <#FFFFFF>{online}/{max_players}",
-        "<#C5CDD8>TPS <#86EFAC>{tps}",
-        "<#FCD34D>{active_event}"
+        "<gradient:#FFD166:#FF9F1C>{server_name}</gradient>",
+        "<#FFD166>Players <#FFFFFF>{online}/{max_players}",
+        "<#FFD166>TPS <#52E57A>{tps}",
+        "<#FFD166>Event <#FFFFFF>{active_event}",
+        "<#5CE1E6>/today <#FFD166>• <#5CE1E6>/event",
+        "<#5CE1E6>/bal <#FFD166>• <#5CE1E6>/level"
       ]
     },
     {
@@ -68,17 +73,18 @@
       "z": 31.5,
       "yaw": -160.0,
       "billboard": "fixed",
-      "scale": 1.0,
-      "background": -1073741824,
+      "scale": 1.1,
+      "background": 0,
       "lineWidth": 180,
       "seeThrough": false,
+      "shadow": true,
       "lines": [
-        "<gradient:#86EFAC:#38BDF8>Top Levels</gradient>",
-        "<#FFD54A>1. <#FFFFFF>{top_level_1}",
-        "<#CBD5E1>2. <#E5E9F0>{top_level_2}",
-        "<#E09A5B>3. <#E5E9F0>{top_level_3}",
-        "<#8D97A6>4. <#C5CDD8>{top_level_4}",
-        "<#8D97A6>5. <#C5CDD8>{top_level_5}"
+        "<gradient:#FFD166:#FF9F1C>Top Levels</gradient>",
+        "<#FFD166>1. <#FFFFFF>{top_level_1}",
+        "<#F1F5F9>2. <#FFFFFF>{top_level_2}",
+        "<#FF9F5A>3. <#FFFFFF>{top_level_3}",
+        "<#5CE1E6>4. <#FFFFFF>{top_level_4}",
+        "<#5CE1E6>5. <#FFFFFF>{top_level_5}"
       ]
     }
   ]

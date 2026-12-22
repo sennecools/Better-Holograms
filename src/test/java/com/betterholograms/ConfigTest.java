@@ -18,7 +18,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 class ConfigTest {
     private static final Holo HOLO = new Holo("spawn", "minecraft:overworld", 1.5, 65.62, -3.25, 90, "fixed", 2,
-            0xFF000000, 120, true, List.of("&aWelcome <player>", "", "Zoë ✦"));
+            0xFF000000, 120, true, false, List.of("&aWelcome <player>", "", "Zoë ✦"));
 
     @TempDir
     Path directory;
@@ -60,7 +60,8 @@ class ConfigTest {
     @Test
     void fillsOptionalFieldsWithDefaults() throws IOException {
         write("{\"holograms\":[{\"id\":\"a\",\"dimension\":\"overworld\",\"x\":1,\"y\":2,\"z\":3}]}");
-        Holo expected = new Holo("a", "minecraft:overworld", 1, 2, 3, 0, "center", 1, 0x40000000, 200, false, List.of());
+        Holo expected = new Holo("a", "minecraft:overworld", 1, 2, 3, 0, "center", 1, 0x40000000, 200, false, true,
+                List.of());
         assertEquals(new Config("Minecraft Server", List.of(expected)), Config.load(file));
     }
 
@@ -78,6 +79,7 @@ class ConfigTest {
         "{\"holograms\":[{\"id\":\"a\",\"dimension\":\"overworld\",\"x\":1,\"y\":2,\"z\":3,\"scale\":0}]}",
         "{\"holograms\":[{\"id\":\"a\",\"dimension\":\"overworld\",\"x\":1,\"y\":2,\"z\":3,\"lineWidth\":1.5}]}",
         "{\"holograms\":[{\"id\":\"a\",\"dimension\":\"overworld\",\"x\":1,\"y\":2,\"z\":3,\"seeThrough\":\"yes\"}]}",
+        "{\"holograms\":[{\"id\":\"a\",\"dimension\":\"overworld\",\"x\":1,\"y\":2,\"z\":3,\"shadow\":\"yes\"}]}",
         "{\"holograms\":[{\"id\":\"a\",\"dimension\":\"overworld\",\"x\":1,\"y\":2,\"z\":3,\"lines\":[1]}]}",
         "{\"holograms\":[{\"id\":\"a\",\"dimension\":\"overworld\",\"x\":1,\"y\":2,\"z\":3},"
                 + "{\"id\":\"a\",\"dimension\":\"overworld\",\"x\":1,\"y\":2,\"z\":3}]}"

@@ -9,13 +9,14 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Brightness;
 import net.minecraft.world.entity.Display;
 import org.joml.Vector3f;
 import org.junit.jupiter.api.Test;
 
 class DisplaysTest {
     private static final Holo HOLO = new Holo(
-            "spawn", "minecraft:overworld", 1.5, 64, -2.5, 90, "vertical", 1.5F, 0x80112233, 320, true, List.of("a"));
+            "spawn", "minecraft:overworld", 1.5, 64, -2.5, 90, "vertical", 1.5F, 0x80112233, 320, true, true, List.of("a"));
 
     private final CompoundTag tag = Displays.properties(HOLO, Component.literal("Hello"), RegistryAccess.EMPTY);
 
@@ -27,6 +28,14 @@ class DisplaysTest {
         assertEquals(0x80112233, tag.getInt("background"));
         assertEquals(320, tag.getInt("line_width"));
         assertTrue(tag.getBoolean("see_through"));
+        assertTrue(tag.getBoolean("shadow"));
+    }
+
+    @Test
+    void writesFullBrightnessVanillaCanDecode() {
+        assertEquals(
+                Brightness.FULL_BRIGHT,
+                Brightness.CODEC.parse(NbtOps.INSTANCE, tag.get("brightness")).getOrThrow());
     }
 
     @Test

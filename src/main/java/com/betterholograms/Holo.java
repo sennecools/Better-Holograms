@@ -20,11 +20,13 @@ public record Holo(
         int background,
         int lineWidth,
         boolean seeThrough,
+        boolean shadow,
         List<String> lines) {
     static final String DEFAULT_BILLBOARD = "center";
     static final float DEFAULT_SCALE = 1;
     static final int DEFAULT_BACKGROUND = 0x40000000;
     static final int DEFAULT_LINE_WIDTH = 200;
+    static final boolean DEFAULT_SHADOW = true;
 
     private static final Pattern ID = Pattern.compile("[A-Za-z0-9_.+-]{1,64}");
     private static final Set<String> BILLBOARDS = Set.of("fixed", "vertical", "horizontal", "center");
@@ -50,12 +52,13 @@ public record Holo(
 
     public static Holo create(String id, ServerPlayer player) {
         return new Holo(id, dimension(player), player.getX(), player.getEyeY(), player.getZ(), player.getYRot() + 180,
-                DEFAULT_BILLBOARD, DEFAULT_SCALE, DEFAULT_BACKGROUND, DEFAULT_LINE_WIDTH, false, List.of(id));
+                DEFAULT_BILLBOARD, DEFAULT_SCALE, DEFAULT_BACKGROUND, DEFAULT_LINE_WIDTH, false, DEFAULT_SHADOW,
+                List.of(id));
     }
 
     public Holo move(ServerPlayer player) {
         return new Holo(id, dimension(player), player.getX(), player.getEyeY(), player.getZ(), yaw,
-                billboard, scale, background, lineWidth, seeThrough, lines);
+                billboard, scale, background, lineWidth, seeThrough, shadow, lines);
     }
 
     private static String dimension(ServerPlayer player) {

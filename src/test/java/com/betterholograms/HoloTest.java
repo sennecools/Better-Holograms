@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 class HoloTest {
     private static Holo holo(String id, String dimension, double x, float yaw, String billboard, float scale,
             int lineWidth, List<String> lines) {
-        return new Holo(id, dimension, x, 64, 0, yaw, billboard, scale, 0, lineWidth, false, lines);
+        return new Holo(id, dimension, x, 64, 0, yaw, billboard, scale, 0, lineWidth, false, true, lines);
     }
 
     @Test

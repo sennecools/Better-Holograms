@@ -114,6 +114,7 @@ public record Config(String serverName, List<Holo> holograms) {
                 integer(object, "background", Holo.DEFAULT_BACKGROUND),
                 integer(object, "lineWidth", Holo.DEFAULT_LINE_WIDTH),
                 bool(object, "seeThrough", false),
+                bool(object, "shadow", Holo.DEFAULT_SHADOW),
                 lines);
     }
 
