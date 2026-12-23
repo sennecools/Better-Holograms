@@ -1,4 +1,5 @@
 name: Release
+# modrinth_id: Lk5t4wrV (https://modrinth.com/mod/better-holograms-server)
 
 on:
   push:
