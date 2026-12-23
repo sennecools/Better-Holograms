@@ -192,6 +192,9 @@ cd Better-Holograms
 This also runs the unit tests. Use `build/libs/betterholograms-neoforge-1.21.1-<version>.jar`. The `-sources.jar` next to
 it is not a mod.
 
+Pushing a `v*` tag builds the mod and publishes a GitHub release. Set `mod_version` in `gradle.properties` to the same
+version first, because the jar is named after it.
+
 ## License
 
 [MIT](LICENSE)

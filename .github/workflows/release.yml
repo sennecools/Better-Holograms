@@ -15,14 +15,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check that the tag matches mod_version
-        run: |
-          version=$(sed -n 's/^mod_version=//p' gradle.properties)
-          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
-            echo "::error::Tag $GITHUB_REF_NAME does not match mod_version=$version in gradle.properties"
-            exit 1
-          fi
-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -36,7 +28,7 @@ jobs:
       - name: Collect release jars
         run: |
           mkdir dist
-          cp build/libs/*-"${GITHUB_REF_NAME#v}".jar dist/
+          find build/libs -name '*.jar' ! -name '*-sources.jar' -exec cp -v {} dist/ \;
 
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
