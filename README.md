@@ -16,6 +16,15 @@
 Better-Holograms puts floating text in your world: a welcome sign at spawn, a top list or a live player count. You place
 holograms in game with `/holo` and write their text in one JSON file.
 
+## Screenshots
+
+![Spawn holograms in game at dusk: a welcome sign inside a red gate, a live status board with players, TPS and the current event, and top lists for coins and levels](docs/screenshots/spawn-holograms.png)
+
+The lines come from the [larger example](examples/atm10/betterholograms.json), with a different server name, positions and
+scales. The coin, level and event values need the optional companion mods.
+
+![Style options in game: scale 1, 2 and 4, three gradients, shadow on and off, and five background values](docs/screenshots/style-options.png)
+
 ## Features
 
 - **In-game editing:** create, move, remove and teleport to holograms with `/holo`.
