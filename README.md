@@ -4,15 +4,29 @@
 
 **Floating text with colors, gradients and live server stats for NeoForge servers.**
 
-![Minecraft version](https://img.shields.io/badge/minecraft-1.21.1-62B47A)
-![Loader](https://img.shields.io/badge/loader-NeoForge-F16436)
-![Side](https://img.shields.io/badge/side-server--side-4FACFE)
-[![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
+[![CI](https://github.com/sennecools/Better-Holograms/actions/workflows/ci.yml/badge.svg)](https://github.com/sennecools/Better-Holograms/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/sennecools/Better-Holograms?label=version&color=blue)](https://github.com/sennecools/Better-Holograms/releases)
+![Minecraft 1.21.1](https://img.shields.io/badge/minecraft-1.21.1-62B47A)
+![NeoForge 21.1.268+](https://img.shields.io/badge/NeoForge-21.1.268%2B-F16436)
+![Server-side](https://img.shields.io/badge/side-server-4FACFE)
+[![MIT license](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
 </div>
 
 Better-Holograms puts floating text in your world: a welcome sign at spawn, a top list or a live player count. You place
 holograms in game with `/holo` and write their text in one JSON file.
+
+## Features
+
+- **In-game editing:** create, move, remove and teleport to holograms with `/holo`.
+- **Hex colors and gradients** on every line.
+- **Live placeholders** for player count, TPS, top lists and events, refreshed every 15 seconds.
+- **Per-hologram style:** scale, background, line width, text shadow, see-through and four ways to face players.
+- **Every dimension**, including modded ones. Holograms never load chunks.
+- **Safe reloads:** a mistake in the config never replaces the holograms that are already showing.
+- **Vanilla text displays** at full brightness, so players do not need the mod.
+
+## Requirements
 
 | | |
 |---|---|
@@ -22,9 +36,11 @@ holograms in game with `/holo` and write their text in one JSON file.
 | **Side** | Server only. Players do not need to install anything |
 | **Required mods** | None |
 
-## Installation
+## Quick Start
 
-1. Put `betterholograms-neoforge-1.21.1-<version>.jar` in the server's `mods/` folder.
+1. Download `betterholograms-neoforge-1.21.1-<version>.jar` from
+   [Releases](https://github.com/sennecools/Better-Holograms/releases) and put it in the server's `mods/` folder. If
+   there is no release yet, [build it from source](#building-from-source).
 2. Start the server once. This creates `config/betterholograms.json` without any holograms.
 3. Join as an operator, stand where you want the text and run `/holo create welcome`.
 
@@ -131,7 +147,7 @@ Placeholders update every 15 seconds.
 | `{tps}` | Current TPS | |
 | `{top_coins_1}` to `{top_coins_5}` | Richest players | [SimpleEconomy](https://modrinth.com/mod/simple-economies) 2.0.0 |
 | `{top_level_1}` to `{top_level_5}` | Highest level players | [Better Leveling](https://github.com/sennecools/Better-Leveling) |
-| `{active_event}` | Current event, or the time until the next one | Better-Events |
+| `{active_event}` | Current event, or the time until the next one | [Better-Events](https://github.com/sennecools/Better-Events) |
 
 These mods are optional. Without them, their placeholders show `-`.
 
@@ -143,17 +159,17 @@ and remove the commands your server does not have.
 
 ## Commands and Permissions
 
-| Command | What it does | From console |
-|---|---|---|
-| `/holo list` | List all holograms with their position | Yes |
-| `/holo reload` | Load the config file again | Yes |
-| `/holo create <id>` | Create a hologram at your eye height | No |
-| `/holo move <id>` | Move a hologram to your eye height | No |
-| `/holo remove <id>` | Delete a hologram. There is no undo | Yes |
-| `/holo tp <id>` | Teleport to a hologram | No |
+| Command | What it does | Permission | From console |
+|---|---|---|---|
+| `/holo list` | List all holograms with their position | Operator level 2 | Yes |
+| `/holo reload` | Load the config file again | Operator level 2 | Yes |
+| `/holo create <id>` | Create a hologram at your eye height | Operator level 2 | No |
+| `/holo move <id>` | Move a hologram to your eye height | Operator level 2 | No |
+| `/holo remove <id>` | Delete a hologram. There is no undo | Operator level 2 | Yes |
+| `/holo tp <id>` | Teleport to a hologram | Operator level 2 | No |
 
-Every command needs operator level 2. Run `/op <player>` in the server console to give someone access. There are no
-separate permission nodes. Everyone can see the holograms.
+Run `/op <player>` in the server console to give someone access. There are no separate permission nodes. Everyone can see
+the holograms.
 
 ## Troubleshooting
 
@@ -163,9 +179,18 @@ separate permission nodes. Everyone can see the holograms.
 - **Text stays behind after you uninstall the mod:** stand near it and run
   `/kill @e[type=minecraft:text_display,tag=betterholograms]`.
 
-## Building
+## Building from Source
 
-With Java 21, run `./gradlew build`. The JAR ends up in `build/libs/`.
+You need Git and Java 21.
+
+```sh
+git clone https://github.com/sennecools/Better-Holograms.git
+cd Better-Holograms
+./gradlew build
+```
+
+This also runs the unit tests. Use `build/libs/betterholograms-neoforge-1.21.1-<version>.jar`. The `-sources.jar` next to
+it is not a mod.
 
 ## License
 
